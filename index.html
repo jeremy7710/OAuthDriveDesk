@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drive Token Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-a" aria-hidden="true"></div>
+    <div class="bg-shape shape-b" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Google Drive Tool</p>
+        <h1>Token-based Drive Browser</h1>
+        <p class="hero-text">
+          Paste a Google Drive access token to list, upload, and download files directly from your browser.
+        </p>
+      </header>
+
+      <section class="panel token-panel" aria-label="Token Settings">
+        <h2>Access Token</h2>
+        <label for="clientIdInput">Google OAuth Client ID</label>
+        <input
+          id="clientIdInput"
+          type="text"
+          placeholder="Paste your Google Web Client ID"
+          autocomplete="off"
+        />
+        <label for="tokenInput">Bearer token</label>
+        <textarea
+          id="tokenInput"
+          rows="4"
+          placeholder="Paste access token here (not saved to local storage)"
+        ></textarea>
+        <div class="row">
+          <button id="googleLoginBtn" class="btn btn-primary">Google Login Token</button>
+          <button id="applyTokenBtn" class="btn btn-primary">Apply Token</button>
+          <button id="clearTokenBtn" class="btn btn-ghost">Clear Token</button>
+          <span id="tokenStatus" class="status-pill">No token</span>
+        </div>
+        <p class="hint">
+          Keep manual token paste if preferred. Google Login button will request a new access token.
+        </p>
+      </section>
+
+      <section class="panel controls-panel" aria-label="File Actions">
+        <h2>Drive Actions</h2>
+        <div class="row wrap">
+          <button id="refreshBtn" class="btn btn-primary">Refresh Files</button>
+          <label for="uploadInput" class="file-label">Choose file to upload</label>
+          <input id="uploadInput" type="file" />
+          <button id="uploadBtn" class="btn btn-accent">Upload</button>
+        </div>
+        <p class="hint">
+          Google Docs/Sheets/Slides download via export as PDF. Binary files download directly.
+        </p>
+      </section>
+
+      <section class="panel" aria-label="Messages">
+        <h2>Activity</h2>
+        <pre id="messages" class="messages">Ready.</pre>
+      </section>
+
+      <section class="panel" aria-label="Drive file list">
+        <div class="table-head">
+          <h2>Files</h2>
+          <span id="fileCount">0 items</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Size</th>
+                <th>Modified</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="fileTableBody">
+              <tr>
+                <td colspan="5" class="empty">No files loaded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
